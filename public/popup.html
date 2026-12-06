@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Unfurl</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="popup">
+    <header>
+      <h1>Unfurl</h1>
+      <p class="lede">
+        Copies supported links with an alternate host so they can preview better. Uses the original link when
+        no host is available.
+      </p>
+    </header>
+    <main>
+      <label class="row">
+        <span>Enable Unfurl</span>
+        <input id="global-enabled" type="checkbox" />
+      </label>
+      <button
+        id="copy-page"
+        class="primary"
+        type="button"
+        title="Copy the current page address with the configured alternate host"
+      >
+        Copy this page with Unfurl
+      </button>
+      <section aria-labelledby="providers-title">
+        <h2 id="providers-title">Providers</h2>
+        <div id="providers" class="providers"></div>
+      </section>
+      <section aria-labelledby="activity-title">
+        <h2 id="activity-title">Recent activity</h2>
+        <p class="hint">Times and hosts only — never URLs.</p>
+        <ul id="activity" class="activity"></ul>
+      </section>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <footer>
+        <button id="open-settings" class="link-button" type="button">Settings</button>
+      </footer>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

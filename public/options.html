@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Unfurl settings</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="options">
+    <header>
+      <h1>Unfurl settings</h1>
+      <p class="lede">
+        Provider mappings come from the bundled configuration. Unfurl replaces only the hostname and keeps the
+        path, query and fragment.
+      </p>
+    </header>
+    <main>
+      <section aria-labelledby="providers-title">
+        <h2 id="providers-title">Providers</h2>
+        <div id="providers" class="providers"></div>
+      </section>
+
+      <section aria-labelledby="hosts-title">
+        <h2 id="hosts-title">Hosts</h2>
+        <p class="hint">
+          Tried from top to bottom; disabled hosts are skipped. “Host reachable” does not guarantee a
+          third-party preview.
+        </p>
+        <div id="hosts" class="hosts"></div>
+      </section>
+
+      <section aria-labelledby="excluded-title">
+        <h2 id="excluded-title">Excluded source domains</h2>
+        <p class="hint">One hostname per line or comma-separated. Subdomains are included.</p>
+        <textarea id="excluded" rows="4" spellcheck="false" aria-describedby="excluded-title"></textarea>
+      </section>
+
+      <section aria-labelledby="behavior-title">
+        <h2 id="behavior-title">Copy behavior</h2>
+        <label class="row">
+          <span>Show “Copy link with Unfurl” in link context menus</span>
+          <input id="context-menu" type="checkbox" />
+        </label>
+        <label class="row">
+          <span>Show notifications after context-menu copies</span>
+          <input id="notifications" type="checkbox" />
+        </label>
+      </section>
+
+      <section aria-labelledby="appearance-title">
+        <h2 id="appearance-title">Appearance</h2>
+        <label class="row">
+          <span>Theme</span>
+          <select id="theme">
+            <option value="system">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </label>
+      </section>
+
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </main>
+    <script src="options.js"></script>
+  </body>
+</html>
