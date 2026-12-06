@@ -1,0 +1,229 @@
+{
+  "version": 1,
+  "providers": [
+    {
+      "id": "bsky",
+      "name": "Bluesky",
+      "enabledByDefault": true,
+      "sourceDomains": [
+        "bsky.app"
+      ],
+      "hosts": [
+        {
+          "id": "primary",
+          "hostname": "bskx.app",
+          "enabledByDefault": true
+        },
+        {
+          "id": "secondary",
+          "hostname": "bsyy.app",
+          "enabledByDefault": true
+        },
+        {
+          "id": "tertiary",
+          "hostname": "vxbsky.app",
+          "enabledByDefault": true
+        }
+      ],
+      "healthCheck": {
+        "mode": "reachability",
+        "timeoutMs": 3000,
+        "successTtlSeconds": 300,
+        "failureTtlSeconds": 60
+      }
+    },
+    {
+      "id": "pixiv",
+      "name": "Pixiv",
+      "enabledByDefault": true,
+      "sourceDomains": [
+        "pixiv.net"
+      ],
+      "hosts": [
+        {
+          "id": "primary",
+          "hostname": "phixiv.net",
+          "enabledByDefault": true
+        }
+      ],
+      "healthCheck": {
+        "mode": "reachability",
+        "timeoutMs": 3000,
+        "successTtlSeconds": 300,
+        "failureTtlSeconds": 60
+      }
+    },
+    {
+      "id": "instagram",
+      "name": "Instagram",
+      "enabledByDefault": true,
+      "sourceDomains": [
+        "instagram.com"
+      ],
+      "hosts": [
+        {
+          "id": "primary",
+          "hostname": "oginstagram.com",
+          "enabledByDefault": true
+        },
+        {
+          "id": "secondary",
+          "hostname": "kkinstagram.com",
+          "enabledByDefault": true
+        },
+        {
+          "id": "tertiary",
+          "hostname": "ddinstagram.com",
+          "enabledByDefault": true
+        }
+      ],
+      "healthCheck": {
+        "mode": "reachability",
+        "timeoutMs": 3000,
+        "successTtlSeconds": 300,
+        "failureTtlSeconds": 60
+      }
+    },
+    {
+      "id": "reddit",
+      "name": "Reddit",
+      "enabledByDefault": true,
+      "sourceDomains": [
+        "reddit.com"
+      ],
+      "hosts": [
+        {
+          "id": "primary",
+          "hostname": "rxyddit.com",
+          "enabledByDefault": true
+        },
+        {
+          "id": "secondary",
+          "hostname": "rxddit.com",
+          "enabledByDefault": true
+        },
+        {
+          "id": "tertiary",
+          "hostname": "vxreddit.com",
+          "enabledByDefault": true
+        }
+      ],
+      "healthCheck": {
+        "mode": "reachability",
+        "timeoutMs": 3000,
+        "successTtlSeconds": 300,
+        "failureTtlSeconds": 60
+      }
+    },
+    {
+      "id": "threads",
+      "name": "Threads",
+      "enabledByDefault": true,
+      "sourceDomains": [
+        "threads.net"
+      ],
+      "hosts": [
+        {
+          "id": "primary",
+          "hostname": "fixthreads.net",
+          "enabledByDefault": true
+        }
+      ],
+      "healthCheck": {
+        "mode": "reachability",
+        "timeoutMs": 3000,
+        "successTtlSeconds": 300,
+        "failureTtlSeconds": 60
+      }
+    },
+    {
+      "id": "tiktok",
+      "name": "TikTok",
+      "enabledByDefault": true,
+      "sourceDomains": [
+        "tiktok.com"
+      ],
+      "hosts": [
+        {
+          "id": "primary",
+          "hostname": "tnktok.com",
+          "enabledByDefault": true
+        },
+        {
+          "id": "secondary",
+          "hostname": "tiktxk.com",
+          "enabledByDefault": true
+        },
+        {
+          "id": "tertiary",
+          "hostname": "vxtiktok.com",
+          "enabledByDefault": true
+        }
+      ],
+      "healthCheck": {
+        "mode": "reachability",
+        "timeoutMs": 3000,
+        "successTtlSeconds": 300,
+        "failureTtlSeconds": 60
+      }
+    },
+    {
+      "id": "twitter-x",
+      "name": "Twitter / X",
+      "enabledByDefault": true,
+      "sourceDomains": [
+        "x.com",
+        "twitter.com"
+      ],
+      "hosts": [
+        {
+          "id": "primary",
+          "hostname": "fixvx.com",
+          "enabledByDefault": true
+        },
+        {
+          "id": "secondary",
+          "hostname": "fixupx.com",
+          "enabledByDefault": true
+        },
+        {
+          "id": "tertiary",
+          "hostname": "vxtwitter.com",
+          "enabledByDefault": true
+        },
+        {
+          "id": "quaternary",
+          "hostname": "fxtwitter.com",
+          "enabledByDefault": true
+        }
+      ],
+      "healthCheck": {
+        "mode": "reachability",
+        "timeoutMs": 3000,
+        "successTtlSeconds": 300,
+        "failureTtlSeconds": 60
+      }
+    },
+    {
+      "id": "tumblr",
+      "name": "Tumblr",
+      "enabledByDefault": true,
+      "sourceDomains": [
+        "tumblr.com"
+      ],
+      "hosts": [
+        {
+          "id": "primary",
+          "hostname": "tpmblr.com",
+          "enabledByDefault": true
+        }
+      ],
+      "healthCheck": {
+        "mode": "reachability",
+        "timeoutMs": 3000,
+        "successTtlSeconds": 300,
+        "failureTtlSeconds": 60
+      }
+    }
+  ]
+}
