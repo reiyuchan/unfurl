@@ -1,0 +1,88 @@
+{
+  "manifest_version": 3,
+  "name": "Unfurl",
+  "version": "0.1.0",
+  "description": "Copies supported social-media links with an alternative host so they can generate richer previews.",
+  "permissions": ["contextMenus", "storage", "activeTab", "scripting", "clipboardWrite", "offscreen", "notifications"],
+  "host_permissions": [
+    "https://bskx.app/*",
+    "https://*.bskx.app/*",
+    "https://bsyy.app/*",
+    "https://*.bsyy.app/*",
+    "https://vxbsky.app/*",
+    "https://*.vxbsky.app/*",
+    "https://phixiv.net/*",
+    "https://*.phixiv.net/*",
+    "https://oginstagram.com/*",
+    "https://*.oginstagram.com/*",
+    "https://kkinstagram.com/*",
+    "https://*.kkinstagram.com/*",
+    "https://ddinstagram.com/*",
+    "https://*.ddinstagram.com/*",
+    "https://rxyddit.com/*",
+    "https://*.rxyddit.com/*",
+    "https://rxddit.com/*",
+    "https://*.rxddit.com/*",
+    "https://vxreddit.com/*",
+    "https://*.vxreddit.com/*",
+    "https://fixthreads.net/*",
+    "https://*.fixthreads.net/*",
+    "https://tnktok.com/*",
+    "https://*.tnktok.com/*",
+    "https://tiktxk.com/*",
+    "https://*.tiktxk.com/*",
+    "https://vxtiktok.com/*",
+    "https://*.vxtiktok.com/*",
+    "https://fixvx.com/*",
+    "https://*.fixvx.com/*",
+    "https://fixupx.com/*",
+    "https://*.fixupx.com/*",
+    "https://vxtwitter.com/*",
+    "https://*.vxtwitter.com/*",
+    "https://fxtwitter.com/*",
+    "https://*.fxtwitter.com/*",
+    "https://tpmblr.com/*",
+    "https://*.tpmblr.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Unfurl",
+    "default_popup": "popup.html"
+  },
+  "options_page": "options.html",
+  "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://bsky.app/*",
+        "*://*.bsky.app/*",
+        "*://pixiv.net/*",
+        "*://*.pixiv.net/*",
+        "*://instagram.com/*",
+        "*://*.instagram.com/*",
+        "*://reddit.com/*",
+        "*://*.reddit.com/*",
+        "*://threads.net/*",
+        "*://*.threads.net/*",
+        "*://tiktok.com/*",
+        "*://*.tiktok.com/*",
+        "*://x.com/*",
+        "*://*.x.com/*",
+        "*://twitter.com/*",
+        "*://*.twitter.com/*",
+        "*://tumblr.com/*",
+        "*://*.tumblr.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
