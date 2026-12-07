@@ -23,11 +23,29 @@ jobs:
       - run: npm run build
       - run: npm run lint
 
+      - name: Upload Chrome build
+        uses: actions/upload-artifact@v4
+        with:
+          name: unfurl-chrome
+          path: dist/chrome
+          if-no-files-found: error
+
+      - name: Upload Firefox build
+        uses: actions/upload-artifact@v4
+        with:
+          name: unfurl-firefox
+          path: dist/firefox
+          if-no-files-found: error
+
       - name: Package and publish release
         if: startsWith(github.ref, 'refs/tags/')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           tag="${GITHUB_REF_NAME//\//-}"
-          (cd dist && zip -r "../unfurl-${tag}.zip" .)
-          gh release create "$GITHUB_REF_NAME" "unfurl-${tag}.zip" --generate-notes --verify-tag
+          (cd dist/chrome && zip -r "../../unfurl-${tag}-chrome.zip" .)
+          (cd dist/firefox && zip -r "../../unfurl-${tag}-firefox.zip" .)
+          gh release create "$GITHUB_REF_NAME" \
+            "unfurl-${tag}-chrome.zip" \
+            "unfurl-${tag}-firefox.zip" \
+            --generate-notes --verify-tag
