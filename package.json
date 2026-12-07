@@ -6,6 +6,8 @@
   "description": "Transform supported social-media links into preview-friendly alternative hosts.",
   "scripts": {
     "build": "tsc --noEmit && node build.mjs",
+    "build:chrome": "tsc --noEmit && node build.mjs chrome",
+    "build:firefox": "tsc --noEmit && node build.mjs firefox",
     "test": "vitest run",
     "lint": "eslint ."
   },
