@@ -185,3 +185,17 @@ Settings lists each provider's hosts in the order they will be tried. Use **Up**
 
 The popup shows the five most recent copy outcomes as time, provider, host and whether the original link was kept. Entries contain no paths, queries or fragments and are kept only in `chrome.storage.session`, so they survive service-worker restarts but are cleared when the browser closes. There is no clipboard polling involved: entries are written from the resolver result after a copy the extension already handled.
 
+## Release History
+
+[Releases Page][Releases]
+
+## About
+
+[Privacy Policy][Privacy Policy]
+
+[MIT License][License]
+
+<!-----------------[ INTERNAL ]-------------------->
+[Privacy Policy]: https://github.com/reiyuchan/unfurl/wiki/Privacy-policy
+[License]: LICENSE
+[Releases]: https://github.com/reiyuchan/unfurl/releases
