@@ -11,7 +11,7 @@ Unfurl is a browser extension that transforms copied URLs into alternative URLs 
 - Make behavior predictable, privacy-conscious, and transparent to the user.
 
 ## Initial scope
-- Chrome Manifest V3.
+- Manifest V3 for Chrome and Firefox, sharing one source tree with per-browser bundles and manifests (`dist/chrome/`, `dist/firefox/`).
 - Single plain-text HTTP(S) URL per copy operation.
 - Configured source domains only.
 - Preserve path, query string, and fragment unless a supplied provider rule explicitly says otherwise.

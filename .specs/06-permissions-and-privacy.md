@@ -13,10 +13,12 @@
 Request only permissions required by implemented features. Review the need for:
 - `contextMenus` for the explicit copy action.
 - `storage` for user preferences and optional minimal host-health cache.
-- `clipboardWrite` or an offscreen-document approach for explicit context-menu copying, depending on the final MV3 implementation.
+- `clipboardWrite` for explicit context-menu copying, plus the Chrome-only `offscreen` permission for its background clipboard fallback. Firefox builds omit `offscreen` and use content-script/script-injection paths.
 - Host permissions limited to configured alternative hosts if required for health checks.
 
 Do not request `clipboardRead` for the intended workflow. Do not request broad host access without documenting the exact need and user impact.
+
+For AMO, declare `browser_specific_settings.gecko.data_collection_permissions.required: ["none"]`: Unfurl collects and transmits no user data.
 
 ## Health-check privacy
 Health checks contact configured alternative hosts on demand. They must not include the original source URL, user identifiers, or copied content unless a future provider-specific check is explicitly reviewed and approved. Prefer a host root or a supplied static health endpoint.

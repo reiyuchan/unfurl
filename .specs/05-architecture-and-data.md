@@ -4,6 +4,7 @@
 Bundle `providers.json` with the extension. Load it through the extension's packaged resources; do not fetch it remotely in the initial release. It is the only source of provider mappings.
 
 Suggested logical modules:
+- `platform`: a promise-based WebExtension adapter (`globalThis.browser ?? globalThis.chrome`) used by every browser-dependent module.
 - `config`: load, parse, validate, and expose provider configuration.
 - `providers`: domain matching and provider lookup.
 - `transform`: safe URL parsing and hostname replacement.
@@ -38,7 +39,11 @@ It should:
 
 The content-script copy handler and context-menu action must use the same resolver to avoid inconsistent behavior.
 
-## Network and MV3 constraints
+## Browser support and MV3 constraints
+- Chrome and Firefox share the same source and provider configuration.
+- Generate browser-specific manifests from one source: Chrome uses a service worker and the offscreen clipboard fallback; Firefox uses a classic background script and has no offscreen permission.
+- Keep the background bundle as a classic IIFE so Firefox MV3 event pages load it reliably.
+- Feature-detect Chrome-only APIs (such as `offscreen`) instead of assuming they exist.
 - Account for Manifest V3 service-worker suspension and lifecycle.
 - Do not assume content scripts can perform arbitrary cross-origin health checks; browser CORS and host permissions may restrict them.
 - Prefer centralizing health checks in the extension context with only the minimum required host permissions, or document why a different approach is necessary.

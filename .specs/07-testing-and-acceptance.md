@@ -37,6 +37,12 @@
 - Context-menu action uses the same resolver and failover logic.
 - Unsupported clipboard pathways are documented; no claim of universal interception is made.
 
+## Cross-browser build tests
+- Both `dist/chrome/` and `dist/firefox/` build from the shared source.
+- The Firefox manifest uses `background.scripts`, omits the `offscreen` permission, and declares `browser_specific_settings.gecko`.
+- The Chrome manifest keeps the service worker and `offscreen` permission.
+- Clipboard code skips the offscreen fallback when the API is absent.
+
 ## Privacy and permission tests
 - No clipboard polling or background clipboard reads.
 - No full copied URL is persisted.

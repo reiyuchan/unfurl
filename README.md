@@ -127,18 +127,20 @@ Read the specifications before implementing features:
 
 ```bash
 npm install
-npm test          # unit and integration tests
-npm run build     # type-check and bundle the extension into dist/
-npm run lint      # ESLint
+npm test              # unit and integration tests
+npm run build         # type-check and bundle both targets
+npm run build:chrome  # only dist/chrome/
+npm run build:firefox # only dist/firefox/
+npm run lint          # ESLint
 ```
 
-Load `dist/` as an unpacked extension in Chrome.
+Load `dist/chrome/` as an unpacked extension in Chrome, or `dist/firefox/` as a temporary extension in Firefox 142+ (`about:debugging` → This Firefox → Load Temporary Add-on).
 
-`npm run build` bundles the background service worker, content script, offscreen clipboard document, popup and settings page. The bundled provider configuration is compiled into the extension; there is no remote configuration request.
+`npm run build` shares one source tree and bundles the background script, content script, popup and settings page for both browsers. Chrome also gets the offscreen clipboard document. The bundled provider configuration is compiled into each build; there is no remote configuration request.
 
 ### Releases
 
-`.github/workflows/build.yml` runs tests, build and lint on every push and pull request. Pushing any tag also packages `dist/` as `unfurl-<tag>.zip` (with `manifest.json` at the archive root) and creates a GitHub release with generated notes. Tag the commit and push it:
+`.github/workflows/build.yml` runs tests, build and lint on every push and pull request. Pushing any tag also packages each target as `unfurl-<tag>-chrome.zip` and `unfurl-<tag>-firefox.zip` (each with `manifest.json` at the archive root) and creates a GitHub release with generated notes. Tag the commit and push it:
 
 ```bash
 git tag v0.1.0
@@ -154,7 +156,7 @@ git push origin v0.1.0
 | `activeTab`       | Read the current tab address when the popup’s “Copy this page” button is used |
 | `scripting`       | Write the clipboard from the active page when its content script is unavailable |
 | `clipboardWrite`  | Write the context-menu result and the async automatic-copy replacement   |
-| `offscreen`       | A document that can access the clipboard from the MV3 service worker     |
+| `offscreen`       | Chrome only: a document that can access the clipboard from the MV3 service worker |
 | `notifications`   | Optional concise feedback after a context-menu copy                      |
 
 Host permissions are limited to the alternative hosts listed in `config/providers.json`. There is no `<all_urls>` host permission, no `clipboardRead`, no tabs access and no analytics.
@@ -165,7 +167,7 @@ Automatic handling listens for a page `copy` event. It only acts when the copied
 
 The content script is injected only on configured source domains; copying a supported link while browsing an unrelated site is handled by the context-menu action instead. Some copy paths cannot be intercepted by a page listener or by `navigator.clipboard.writeText()` interception, including browser-native “Copy link address”, address-bar copies and site share/copy buttons. Clipboard polling and clipboard reads are intentionally not used.
 
-For those paths, use **Copy this page with Unfurl** in the popup or right-click the page and choose **Copy this page with Unfurl**. Both take the current page address, run the same provider and host resolver, and copy the transformed URL (or the original URL when no host is available). Clipboard writes happen in the focused page content script; an offscreen document is only used as a fallback when no content script is available.
+For those paths, use **Copy this page with Unfurl** in the popup or right-click the page and choose **Copy this page with Unfurl**. Both take the current page address, run the same provider and host resolver, and copy the transformed URL (or the original URL when no host is available). Clipboard writes happen in the focused page content script; an offscreen document is only used as a Chrome fallback when no content script is available. Firefox does not support offscreen documents, so it uses the content-script and `scripting.executeScript` paths only.
 
 Live checks in Chrome confirmed the explicit copy actions resolve the configured host and write the transformed URL to the clipboard. The automatic page copy-event path still needs a manual check in each browser and profile before release; its decision logic is covered by unit tests.
 
