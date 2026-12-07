@@ -6,9 +6,9 @@ const manifest = manifestJson as {
   manifest_version: number;
   permissions: string[];
   host_permissions: string[];
-  background: { service_worker: string; type: string };
+  background: { service_worker: string };
   action: { default_popup: string };
-  options_page: string;
+  options_ui: { page: string; open_in_tab: boolean };
   content_scripts: Array<{ matches: string[]; js: string[]; run_at: string }>;
   icons: Record<string, string>;
 };
@@ -36,9 +36,9 @@ function expectedContentScriptMatches(): string[] {
 }
 
 describe('manifest', () => {
-  it('uses a Manifest V3 module service worker', () => {
+  it('uses a Manifest V3 service worker', () => {
     expect(manifest.manifest_version).toBe(3);
-    expect(manifest.background).toEqual({ service_worker: 'background.js', type: 'module' });
+    expect(manifest.background).toEqual({ service_worker: 'background.js' });
   });
 
   it('requests only implemented, least-privilege permissions', () => {
@@ -67,7 +67,7 @@ describe('manifest', () => {
 
   it('points the UI at packaged pages', () => {
     expect(manifest.action.default_popup).toBe('popup.html');
-    expect(manifest.options_page).toBe('options.html');
+    expect(manifest.options_ui).toEqual({ page: 'options.html', open_in_tab: true });
     expect(manifest.icons['128']).toBe('icon128.png');
   });
 });
