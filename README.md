@@ -10,6 +10,53 @@ Unfurl is a browser extension that transforms supported social-media URLs into a
 
 It uses a local, data-driven provider configuration and preserves the original URL when no supported transformation is available.
 
+## User Interface
+
+Explore Unfurl's interface and customization options.
+
+<table>
+  <thead>
+    <tr>
+      <th>Interface</th>
+      <th>Preview</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Popup</strong></td>
+      <td>
+        <a href="https://github.com/reiyuchan/Unfurl/wiki/Quick-guide:-user-interface">
+          <img src="https://github.com/user-attachments/assets/d9d081de-27c3-4043-a0ee-4b18ae6fc42b" width="100" alt="Popup main interface" />
+          <img src="https://github.com/user-attachments/assets/bde698fd-8c4b-4590-bcd9-91cf8fe15d4d" width="100" alt="Popup recent activity" />
+        </a>
+      </td>
+      <td>Quick access to link transformations, supported providers, and recent activity.</td>
+    </tr>
+    <tr>
+      <td><strong>Context Menu</strong></td>
+      <td>
+        <a href="https://github.com/reiyuchan/Unfurl/wiki/Quick-guide:-user-interface">
+          <img src="https://github.com/user-attachments/assets/8826e88b-3318-4d69-841a-ab94e5b691c6" width="180" alt="Unfurl context menu option" />
+        </a>
+      </td>
+      <td>Copy supported links using the browser's right-click context menu.</td>
+    </tr>
+    <tr>
+      <td><strong>Settings</strong></td>
+      <td>
+        <a href="https://github.com/reiyuchan/Unfurl/wiki/Quick-guide:-user-interface">
+          <img src="https://github.com/user-attachments/assets/96c97534-85f0-46a7-adff-5ef2a647fe32" width="100" alt="Provider and host settings" />
+          <img src="https://github.com/user-attachments/assets/43f90dda-36bd-4890-a067-a1a7d3b8254b" width="100" alt="Settings preferences" />
+        </a>
+      </td>
+      <td>Customize providers, alternative host priority, notifications, excluded domains, and appearance.</td>
+    </tr>
+  </tbody>
+</table>
+
+[View the complete Quick Guide: User Interface →](https://github.com/reiyuchan/Unfurl/wiki/Quick-guide:-user-interface)
+
 ## Project Structure
 
 ```text
@@ -42,7 +89,7 @@ unfurl/
 | Instagram   | `instagram.com`        | `oginstagram.com`, `kkinstagram.com`, `ddinstagram.com`     |
 | Reddit      | `reddit.com`           | `rxyddit.com`, `rxddit.com`, `vxreddit.com`                 |
 | Threads     | `threads.net`          | `fixthreads.net`                                            |
-| TikTok      | `tiktok.com`           | `tnktok.com`, `tiktxk.com`, `vxtiktok.com`                  |
+| TikTok      | `tiktok.com`            | `tnktok.com`, `tiktxk.com`, `vxtiktok.com`                  |
 | Twitter / X | `x.com`, `twitter.com` | `fixvx.com`, `fixupx.com`, `vxtwitter.com`, `fxtwitter.com` |
 | Tumblr      | `tumblr.com`           | `tpmblr.com`                                                |
 
