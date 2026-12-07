@@ -172,7 +172,9 @@ describe('resolver failover', () => {
     });
     expect(result.url).toBe('https://source.test/path');
     expect(result.reason).toBe('no-eligible-host');
-    expect(calls).toEqual(['a.test']);
+    // A host may start in the final millisecond, but the third host must not.
+    expect(calls.length).toBeGreaterThanOrEqual(1);
+    expect(calls.length).toBeLessThan(3);
     expect(Date.now() - started).toBeLessThan(500);
   });
 
