@@ -48,4 +48,4 @@ jobs:
           gh release create "$GITHUB_REF_NAME" \
             "unfurl-${tag}-chrome.zip" \
             "unfurl-${tag}-firefox.zip" \
-            --generate-notes --verify-tag
+            --notes-file CHANGELOG.md --verify-tag

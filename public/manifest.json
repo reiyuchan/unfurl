@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Unfurl",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Copies supported social-media links with an alternative host so they can generate richer previews.",
   "permissions": ["contextMenus", "storage", "activeTab", "scripting", "clipboardWrite", "offscreen", "notifications"],
   "host_permissions": [
