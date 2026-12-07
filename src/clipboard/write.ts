@@ -1,11 +1,16 @@
+import { browser, hasOffscreenSupport } from '../platform/browser';
+
+/** Replaced at build time; Firefox bundles have no offscreen document. */
+declare const __UNFURL_OFFSCREEN__: boolean;
+
 interface ClipboardResponse {
   ok?: boolean;
   error?: string;
 }
 
-export async function ensureOffscreenDocument(): Promise<void> {
+async function createOffscreenDocument(): Promise<void> {
   try {
-    await chrome.offscreen.createDocument({
+    await browser.offscreen.createDocument({
       url: 'offscreen.html',
       reasons: ['CLIPBOARD'],
       justification: 'Write the transformed URL to the clipboard for the explicit copy action.',
@@ -23,9 +28,13 @@ export async function ensureOffscreenDocument(): Promise<void> {
   }
 }
 
+export async function ensureOffscreenDocument(): Promise<void> {
+  if (__UNFURL_OFFSCREEN__) await createOffscreenDocument();
+}
+
 async function copyViaContentScript(tabId: number, text: string): Promise<boolean> {
   try {
-    const response = (await chrome.tabs.sendMessage(tabId, {
+    const response = (await browser.tabs.sendMessage(tabId, {
       type: 'WRITE_CLIPBOARD',
       text,
     })) as ClipboardResponse | undefined;
@@ -44,7 +53,7 @@ async function copyViaContentScript(tabId: number, text: string): Promise<boolea
 
 async function copyViaScriptInjection(tabId: number, text: string): Promise<boolean> {
   try {
-    const results = await chrome.scripting.executeScript({
+    const results = await browser.scripting.executeScript({
       target: { tabId },
       args: [text],
       func: async (value: string) => {
@@ -94,7 +103,7 @@ async function copyViaOffscreen(text: string): Promise<void> {
   await ensureOffscreenDocument();
 
   const send = () =>
-    chrome.runtime.sendMessage({
+    browser.runtime.sendMessage({
       type: 'OFFSCREEN_COPY',
       target: 'offscreen',
       text,
@@ -123,6 +132,9 @@ export async function copyTextToClipboard(text: string, tabId?: number): Promise
     if (tabId !== undefined) {
       if (await copyViaContentScript(tabId, text)) return;
       if (await copyViaScriptInjection(tabId, text)) return;
+    }
+    if (!hasOffscreenSupport()) {
+      throw new Error('Clipboard write unavailable: this browser has no offscreen document.');
     }
     await copyViaOffscreen(text);
   } catch (error) {

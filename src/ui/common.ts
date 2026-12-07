@@ -1,11 +1,12 @@
 import type { ActivityEntry } from '../activity/activity';
 import type { HealthStatus } from '../health/health';
 import type { ExtensionState, MessageResponse } from '../messaging/messages';
+import { browser } from '../platform/browser';
 import type { Theme } from '../settings/preferences';
 
 export async function sendMessage(message: unknown): Promise<MessageResponse> {
   try {
-    return (await chrome.runtime.sendMessage(message)) as MessageResponse;
+    return (await browser.runtime.sendMessage(message)) as MessageResponse;
   } catch (error) {
     return { ok: false, error: error instanceof Error ? error.message : 'Extension unavailable' };
   }

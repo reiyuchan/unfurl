@@ -1,5 +1,6 @@
 import { writeClipboardInDocument } from '../clipboard/dom';
 import type { ExtensionState } from '../messaging/messages';
+import { browser } from '../platform/browser';
 import {
   applyTheme,
   renderActivity,
@@ -60,9 +61,9 @@ async function init(): Promise<void> {
 
 async function copyCurrentPage(): Promise<void> {
   setStatus(status, 'Copying…');
-  let tab: chrome.tabs.Tab | undefined;
+  let tab: { id?: number; url?: string } | undefined;
   try {
-    [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+    [tab] = await browser.tabs.query({ active: true, currentWindow: true });
   } catch (error) {
     console.error('[Unfurl] popup could not read the active tab', error);
     setStatus(status, 'Could not read this tab’s address.');
@@ -127,7 +128,7 @@ copyPageButton?.addEventListener('click', () => {
 });
 
 settingsButton?.addEventListener('click', () => {
-  void chrome.runtime.openOptionsPage();
+  void browser.runtime.openOptionsPage();
 });
 
 void init();

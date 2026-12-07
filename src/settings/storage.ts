@@ -1,4 +1,5 @@
 import type { ProviderConfig } from '../config/types';
+import { browser } from '../platform/browser';
 import { normalizePreferences, type Preferences } from './preferences';
 
 export const PREFERENCES_KEY = 'preferences';
@@ -9,13 +10,13 @@ export interface StorageArea {
   set(items: Record<string, unknown>): Promise<void>;
 }
 
-export function chromeStorageArea(area: 'local' | 'session' = 'local'): StorageArea {
+export function storageArea(area: 'local' | 'session' = 'local'): StorageArea {
   return {
     async get(key) {
-      return (await chrome.storage[area].get(key)) as Record<string, unknown>;
+      return (await browser.storage[area].get(key)) as Record<string, unknown>;
     },
     async set(items) {
-      await chrome.storage[area].set(items);
+      await browser.storage[area].set(items);
     },
   };
 }

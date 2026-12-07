@@ -2,12 +2,13 @@ import { extractSingleHttpUrl, isTransformableText } from './clipboard/candidate
 import { writeClipboardInDocument } from './clipboard/dom';
 import { loadBundledConfig } from './config/bundled';
 import type { MessageResponse } from './messaging/messages';
+import { browser } from './platform/browser';
 
 const { config } = loadBundledConfig();
 
 async function rewrite(originalUrl: string): Promise<void> {
   try {
-    const resolution = (await chrome.runtime.sendMessage({
+    const resolution = (await browser.runtime.sendMessage({
       type: 'RESOLVE_URL',
       url: originalUrl,
     })) as MessageResponse;
@@ -36,7 +37,7 @@ document.addEventListener('copy', (event) => {
   void rewrite(candidate);
 });
 
-chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
+browser.runtime.onMessage.addListener((message, _sender, sendResponse) => {
   if (
     typeof message !== 'object' ||
     message === null ||

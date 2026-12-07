@@ -40,7 +40,7 @@ export function feedbackFor(result: ResolveResult): string {
 export interface ContextMenuDeps {
   resolve: (url: string) => Promise<ResolveResult>;
   copy: (text: string) => Promise<void>;
-  notify: (message: string) => void;
+  notify: (message: string) => void | Promise<void>;
   notificationsEnabled: boolean;
   onError?: (error: unknown) => void;
 }
@@ -74,12 +74,12 @@ export async function handleContextMenuClick(
     await deps.copy(text);
   } catch (error) {
     deps.onError?.(error);
-    if (deps.notificationsEnabled) deps.notify('Unfurl could not copy the link.');
+    if (deps.notificationsEnabled) await deps.notify('Unfurl could not copy the link.');
     return { handled: true, copied: false, result };
   }
 
   if (deps.notificationsEnabled) {
-    deps.notify(result ? feedbackFor(result) : 'Copied the original link.');
+    await deps.notify(result ? feedbackFor(result) : 'Copied the original link.');
   }
   return { handled: true, copied: true, result };
 }

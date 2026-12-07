@@ -1,6 +1,7 @@
 import { writeClipboardInDocument } from './clipboard/dom';
+import { browser } from './platform/browser';
 
-chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
+browser.runtime.onMessage.addListener((message, _sender, sendResponse) => {
   if (
     typeof message !== 'object' ||
     message === null ||
